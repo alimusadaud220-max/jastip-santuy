@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antarmuka Aplikasi Jastip Santuy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP BAR JUDUL APLIKASI -->
+  <div class="top-app-bar">
+    Antarmuka Aplikasi Jastip Santuy
+  </div>
+
+  <div class="app-layout">
+    <!-- SIDEBAR KIRI -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-icon">
+          <i class="ri-shopping-bag-3-fill"></i>
+        </div>
+        <div class="brand-title">
+          <h2>Jastip Santuy</h2>
+          <span>Sistem Jastip Pakaian</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="menu-btn active" data-page="dashboard">
+          <i class="ri-pie-chart-2-line"></i> Dashboard
+        </button>
+        <button type="button" class="menu-btn" data-page="penitip">
+          <i class="ri-group-line"></i> Data Penitip
+        </button>
+        <button type="button" class="menu-btn" data-page="jastiper">
+          <i class="ri-user-star-line"></i> Data Jastiper
+        </button>
+        <button type="button" class="menu-btn" data-page="katalog">
+          <i class="ri-shirt-line"></i> Katalog Foto Pakaian
+        </button>
+        <button type="button" class="menu-btn" data-page="order">
+          <i class="ri-shopping-cart-2-line"></i> Data Order Titipan
+        </button>
+        <button type="button" class="menu-btn" data-page="keuangan">
+          <i class="ri-money-dollar-box-line"></i> Laporan Keuangan
+        </button>
+        <button type="button" class="menu-btn" data-page="pengaturan">
+          <i class="ri-settings-3-line"></i> Pengaturan
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <i class="ri-information-line"></i>
+        <span>Versi 1.0 • Jastip Pakaian</span>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA KANAN -->
+    <main class="main-panel">
+
+      <!-- 1. DASHBOARD -->
+      <section id="dashboard" class="page-view active">
+        <div class="view-header">
+          <h1>Dashboard</h1>
+          <p>Ringkasan aktivitas titipan pakaian, data penitip, jastiper, dan arus kas</p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="info-card">
+            <span class="card-caption">TOTAL PENDAPATAN FEE</span>
+            <h2 class="highlight-number" id="dashTotalPendapatan">Rp 1.450.000</h2>
+            <p class="card-note">Akumulasi biaya jasa bulan Desember 2026</p>
+          </div>
+          <div class="info-card">
+            <span class="card-caption">TOTAL PENITIP AKTIF</span>
+            <h2 class="dark-number" id="dashTotalPenitip">5 Orang</h2>
+            <p class="card-note">Pemesan aktif dari berbagai kota</p>
+          </div>
+          <div class="info-card">
+            <span class="card-caption">JASTIPER TERSEDIA</span>
+            <h2 class="dark-number">3 Orang</h2>
+            <p class="card-note">Nadia, Fajar &amp; Putri (Terverifikasi)</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Aktivitas Order Titipan Terbaru</h3>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Penitip</th>
+                  <th>Pakaian Dititipkan</th>
+                  <th>Jastiper</th>
+                  <th>Biaya Jasa</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Rina Wijaya</strong> (Surakarta)</td>
+                  <td>Zara Wool Blend Oversized Blazer (M)</td>
+                  <td>Nadia</td>
+                  <td>Rp 25.000</td>
+                  <td><span class="pill pill-green">Lolos QC &amp; Dikirim</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Dimas Pratama</strong> (Yogyakarta)</td>
+                  <td>Uniqlo AIRism Cotton Oversized Tee (L)</td>
+                  <td>Nadia</td>
+                  <td>Rp 25.000</td>
+                  <td><span class="pill pill-amber">Proses Belanja</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Salsabila Azzahra</strong> (Semarang)</td>
+                  <td>H&amp;M Cream Cable-Knit Sweater (S)</td>
+                  <td>Putri</td>
+                  <td>Rp 30.000</td>
+                  <td><span class="pill pill-green">Selesai</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DATA PENITIP (ORANG YANG MENGGUNAKAN JASTIP) -->
+      <section id="penitip" class="page-view">
+        <div class="view-header">
+          <h1>Data Penitip</h1>
+          <p>Daftar orang yang menggunakan layanan jasa titip pakaian</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Tambah Data Penitip Baru</h3>
+          <form id="formPenitipBaru" class="grid-form">
+            <input type="text" id="inNamaPenitip" placeholder="Nama Lengkap Penitip" required />
+            <input type="text" id="inWaPenitip" placeholder="Nomor WhatsApp (08xx...)" required />
+            <input type="text" id="inKotaPenitip" placeholder="Kota Asal / Tujuan" required />
+            <input type="text" id="inBajuPenitip" placeholder="Pakaian yang Dititipkan & Size" required />
+            <button type="submit" class="btn-solid">Simpan Data Penitip</button>
+          </form>
+        </div>
+
+        <div class="info-card">
+          <h3>Daftar Penitip Terdaftar</h3>
+          <div class="table-wrap">
+            <table class="clean-table" id="tabelDataPenitip">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nama Penitip</th>
+                  <th>No. WhatsApp</th>
+                  <th>Kota Tujuan</th>
+                  <th>Titipan Terakhir</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#PN-01</td>
+                  <td><strong>Rina Wijaya</strong></td>
+                  <td>0812-3456-7890</td>
+                  <td>Surakarta</td>
+                  <td>Zara Wool Blend Oversized Blazer (M)</td>
+                  <td><span class="pill pill-green">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td>#PN-02</td>
+                  <td><strong>Dimas Pratama</strong></td>
+                  <td>0857-1122-3344</td>
+                  <td>Yogyakarta</td>
+                  <td>Uniqlo AIRism Cotton Oversized Tee (L)</td>
+                  <td><span class="pill pill-green">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td>#PN-03</td>
+                  <td><strong>Salsabila Azzahra</strong></td>
+                  <td>0821-9988-7766</td>
+                  <td>Semarang</td>
+                  <td>H&amp;M Cream Cable-Knit Sweater (S)</td>
+                  <td><span class="pill pill-green">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td>#PN-04</td>
+                  <td><strong>Bagas Saputra</strong></td>
+                  <td>0813-4455-6677</td>
+                  <td>Malang</td>
+                  <td>Bershka Vintage Denim Jacket (M)</td>
+                  <td><span class="pill pill-green">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td>#PN-05</td>
+                  <td><strong>Nabila Khairunnisa</strong></td>
+                  <td>0896-7788-9900</td>
+                  <td>Purwokerto</td>
+                  <td>Zara Poplin Summer Midi Dress (S)</td>
+                  <td><span class="pill pill-green">Aktif</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DATA JASTIPER -->
+      <section id="jastiper" class="page-view">
+        <div class="view-header">
+          <h1>Data Jastiper</h1>
+          <p>Daftar pembeli titipan terverifikasi beserta lokasi belanja dan biaya jasa</p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="info-card">
+            <h3>Nadia Rahmawati</h3>
+            <p class="card-note">Mal Besar · Belanja tiap akhir pekan</p>
+            <h2 class="highlight-number" style="font-size: 22px; margin: 12px 0;">Rp 25.000 / item</h2>
+            <span class="pill pill-green">Terverifikasi • 48 Transaksi</span>
+          </div>
+          <div class="info-card">
+            <h3>Fajar Nugroho</h3>
+            <p class="card-note">Factory Outlet &amp; Pasar Thrift</p>
+            <h2 class="highlight-number" style="font-size: 22px; margin: 12px 0;">Rp 20.000 / item</h2>
+            <span class="pill pill-green">Terverifikasi • 62 Transaksi</span>
+          </div>
+          <div class="info-card">
+            <h3>Putri Maharani</h3>
+            <p class="card-note">Toko Online Resmi Brand</p>
+            <h2 class="highlight-number" style="font-size: 22px; margin: 12px 0;">Rp 30.000 / item</h2>
+            <span class="pill pill-green">Terverifikasi • 35 Transaksi</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Rincian Jadwal &amp; Spesialisasi Jastiper</h3>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nama Jastiper</th>
+                  <th>Area Belanja</th>
+                  <th>Jadwal</th>
+                  <th>Tarif Jasa</th>
+                  <th>Rating</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#JS-01</td>
+                  <td><strong>Nadia Rahmawati</strong></td>
+                  <td>Zara, Uniqlo, H&amp;M (Mal Jakarta)</td>
+                  <td>Sabtu &amp; Minggu</td>
+                  <td>Rp 25.000</td>
+                  <td>4.9 / 5.0</td>
+                </tr>
+                <tr>
+                  <td>#JS-02</td>
+                  <td><strong>Fajar Nugroho</strong></td>
+                  <td>Factory Outlet Bandung &amp; Thrift</td>
+                  <td>Jumat – Minggu</td>
+                  <td>Rp 20.000</td>
+                  <td>4.8 / 5.0</td>
+                </tr>
+                <tr>
+                  <td>#JS-03</td>
+                  <td><strong>Putri Maharani</strong></td>
+                  <td>Official Store &amp; Flash Sale Online</td>
+                  <td>Setiap Hari</td>
+                  <td>Rp 30.000</td>
+                  <td>5.0 / 5.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. KATALOG FOTO PAKAIAN -->
+      <section id="katalog" class="page-view">
+        <div class="view-header">
+          <h1>Katalog Foto Pakaian</h1>
+          <p>Etalase pakaian yang tersedia untuk dititipkan</p>
+        </div>
+
+        <div class="clothes-grid">
+          <div class="clothes-card">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Blazer" />
+            <div class="clothes-info">
+              <span class="brand-tag">ZARA • Outerwear</span>
+              <h4>Wool Blend Oversized Blazer</h4>
+              <p>Harga Toko: Rp 899.000</p>
+              <button type="button" class="btn-solid full-btn" onclick="buatOrderDariKatalog('Zara Wool Blend Oversized Blazer (M)', 'Nadia', 25000)">
+                Titipkan Pakaian Ini
+              </button>
+            </div>
+          </div>
+
+          <div class="clothes-card">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Kaos" />
+            <div class="clothes-info">
+              <span class="brand-tag">UNIQLO • Tops</span>
+              <h4>AIRism Cotton Oversized Tee</h4>
+              <p>Harga Toko: Rp 199.000</p>
+              <button type="button" class="btn-solid full-btn" onclick="buatOrderDariKatalog('Uniqlo AIRism Cotton Oversized Tee (L)', 'Nadia', 25000)">
+                Titipkan Pakaian Ini
+              </button>
+            </div>
+          </div>
+
+          <div class="clothes-card">
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80" alt="Sweater" />
+            <div class="clothes-info">
+              <span class="brand-tag">H&amp;M • Knitwear</span>
+              <h4>Cream Cable-Knit Sweater</h4>
+              <p>Harga Toko: Rp 449.000</p>
+              <button type="button" class="btn-solid full-btn" onclick="buatOrderDariKatalog('H&M Cream Cable-Knit Sweater (S)', 'Putri', 30000)">
+                Titipkan Pakaian Ini
+              </button>
+            </div>
+          </div>
+
+          <div class="clothes-card">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" alt="Jacket" />
+            <div class="clothes-info">
+              <span class="brand-tag">PULL&amp;BEAR • Outerwear</span>
+              <h4>Faux Leather Street Jacket</h4>
+              <p>Harga Toko: Rp 799.000</p>
+              <button type="button" class="btn-solid full-btn" onclick="buatOrderDariKatalog('Pull&Bear Faux Leather Jacket (M)', 'Fajar', 20000)">
+                Titipkan Pakaian Ini
+              </button>
+            </div>
+          </div>
+
+          <div class="clothes-card">
+            <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" alt="Kemeja" />
+            <div class="clothes-info">
+              <span class="brand-tag">MANGO • Tops</span>
+              <h4>100% Linen Relaxed Shirt</h4>
+              <p>Harga Toko: Rp 599.000</p>
+              <button type="button" class="btn-solid full-btn" onclick="buatOrderDariKatalog('Mango 100% Linen Relaxed Shirt (M)', 'Putri', 30000)">
+                Titipkan Pakaian Ini
+              </button>
+            </div>
+          </div>
+
+          <div class="clothes-card">
+            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80" alt="Dress" />
+            <div class="clothes-info">
+              <span class="brand-tag">ZARA • Dress</span>
+              <h4>Poplin Summer Midi Dress</h4>
+              <p>Harga Toko: Rp 699.000</p>
+              <button type="button" class="btn-solid full-btn" onclick="buatOrderDariKatalog('Zara Poplin Summer Midi Dress (S)', 'Nadia', 25000)">
+                Titipkan Pakaian Ini
+              </button>
+            </div>
+          </div>
+
+          <div class="clothes-card">
+            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80" alt="Hoodie" />
+            <div class="clothes-info">
+              <span class="brand-tag">UNIQLO • Knitwear</span>
+              <h4>Heavyweight Pullover Hoodie</h4>
+              <p>Harga Toko: Rp 499.000</p>
+              <button type="button" class="btn-solid full-btn" onclick="buatOrderDariKatalog('Uniqlo Heavyweight Hoodie (L)', 'Fajar', 20000)">
+                Titipkan Pakaian Ini
+              </button>
+            </div>
+          </div>
+
+          <div class="clothes-card">
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80" alt="Denim" />
+            <div class="clothes-info">
+              <span class="brand-tag">BERSHKA • Outerwear</span>
+              <h4>Vintage Washed Denim Jacket</h4>
+              <p>Harga Toko: Rp 549.000</p>
+              <button type="button" class="btn-solid full-btn" onclick="buatOrderDariKatalog('Bershka Vintage Denim Jacket (M)', 'Fajar', 20000)">
+                Titipkan Pakaian Ini
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DATA ORDER TITIPAN -->
+      <section id="order" class="page-view">
+        <div class="view-header">
+          <h1>Data Order Titipan</h1>
+          <p>Pencatatan pesanan titipan pakaian dari penitip kepada jastiper</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Form Input Order Titipan</h3>
+          <form id="formOrderBaru" class="grid-form">
+            <input type="text" id="ordPenitip" placeholder="Nama Penitip" required />
+            <input type="text" id="ordPakaian" placeholder="Detail Pakaian & Size" required />
+            <select id="ordJastiper">
+              <option value="Nadia|25000">Jastiper: Nadia (Fee Rp 25.000)</option>
+              <option value="Fajar|20000">Jastiper: Fajar (Fee Rp 20.000)</option>
+              <option value="Putri|30000">Jastiper: Putri (Fee Rp 30.000)</option>
+            </select>
+            <input type="number" id="ordFee" value="25000" required />
+            <button type="submit" class="btn-solid">Simpan Order</button>
+          </form>
+        </div>
+
+        <div class="info-card">
+          <h3>Riwayat Order Titipan</h3>
+          <div class="table-wrap">
+            <table class="clean-table" id="tabelOrder">
+              <thead>
+                <tr>
+                  <th>Penitip</th>
+                  <th>Pakaian</th>
+                  <th>Jastiper</th>
+                  <th>Fee Jasa</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Rina Wijaya</strong></td>
+                  <td>Zara Wool Blend Oversized Blazer (M)</td>
+                  <td>Nadia</td>
+                  <td>Rp 25.000</td>
+                  <td><span class="pill pill-green">Lolos QC + Struk</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Dimas Pratama</strong></td>
+                  <td>Uniqlo AIRism Cotton Oversized Tee (L)</td>
+                  <td>Nadia</td>
+                  <td>Rp 25.000</td>
+                  <td><span class="pill pill-amber">Sedang Dibelikan</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LAPORAN KEUANGAN (MIRIP REFERENSI GAMBAR) -->
+      <section id="keuangan" class="page-view">
+        <div class="view-header">
+          <h1>Laporan Keuangan</h1>
+          <p>Pembukuan kas masuk, kas keluar, dan rekapitulasi biaya jasa jastip</p>
+        </div>
+
+        <div class="info-card">
+          <span class="card-caption">TOTAL PENDAPATAN</span>
+          <h2 class="highlight-number" id="laporanTotalPendapatan">Rp 1.450.000</h2>
+        </div>
+
+        <div class="info-card">
+          <h3>Rekapitulasi Keuangan Bulanan</h3>
+          <div class="month-picker-box">
+            <label for="bulanLaporan">BULAN / TAHUN</label>
+            <input type="month" id="bulanLaporan" value="2026-12" />
+          </div>
+
+          <div class="table-wrap">
+            <table class="clean-table" id="tabelKeuangan">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan Transaksi</th>
+                  <th>Jenis</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>15 Des 2026</td>
+                  <td>Fee Jastip Batch Akhir Pekan (28 Item)</td>
+                  <td><span class="pill pill-green">Kas Masuk</span></td>
+                  <td>Rp 700.000</td>
+                </tr>
+                <tr>
+                  <td>12 Des 2026</td>
+                  <td>Fee Jastip Brand Online &amp; Thrift (30 Item)</td>
+                  <td><span class="pill pill-green">Kas Masuk</span></td>
+                  <td>Rp 750.000</td>
+                </tr>
+                <tr>
+                  <td>10 Des 2026</td>
+                  <td>Biaya Transportasi Mal &amp; Perlengkapan Packing</td>
+                  <td><span class="pill pill-red">Kas Keluar</span></td>
+                  <td>Rp 180.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Catat Transaksi Kas</h3>
+          <form id="formKasBaru" class="grid-form">
+            <input type="text" id="kasKet" placeholder="Keterangan (mis. Fee Jastip Zara)" required />
+            <select id="kasJenis">
+              <option value="masuk">Kas Masuk (Pendapatan)</option>
+              <option value="keluar">Kas Keluar (Operasional)</option>
+            </select>
+            <input type="number" id="kasNominal" placeholder="Nominal (Rp)" required />
+            <button type="submit" class="btn-solid">Simpan Transaksi</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 7. PENGATURAN -->
+      <section id="pengaturan" class="page-view">
+        <div class="view-header">
+          <h1>Pengaturan</h1>
+          <p>Konfigurasi informasi toko dan tarif standar jastip</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Profil Layanan Jastip Santuy</h3>
+          <div class="grid-form">
+            <input type="text" value="Jastip Santuy" placeholder="Nama Bisnis" />
+            <input type="text" value="0812-0000-1234" placeholder="WhatsApp Admin" />
+            <input type="text" value="Surakarta &amp; Jakarta" placeholder="Kota Operasional" />
+            <button type="button" class="btn-solid" onclick="alert('Pengaturan berhasil disimpan!')">Simpan Perubahan</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
